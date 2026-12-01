@@ -18,6 +18,9 @@ dialog{padding:0;color:var(--ink);background:#fff;border:1px solid #d9e2ec;borde
 .tabs [aria-selected="true"]{color:var(--primary);border-bottom-color:var(--brand);font-weight:600}
 .list-stage{color:var(--muted);font-size:13px}
 .fill-tools{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.field .quote-feedback{grid-column:2;margin-top:-6px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.field .quote-caption{text-align:right;font-size:13px;color:#4e5e73}
+.quote-feedback button{min-height:24px;padding:0 2px;background:transparent;border:0;color:var(--primary);text-decoration:underline}
 @media(max-width:480px){.shipping-actions{gap:6px;padding:8px 10px}.fill-tools{gap:6px;font-size:12px}.fill-tools button{font-size:12px;padding:3px 6px}}
 #shipTitle{white-space:nowrap}
 .mode-actions{position:relative}
@@ -182,6 +185,7 @@ const labels = {address:'发货地址',boxes:'发货箱数',delivery:'预约送�
 const batchKeys = ['address','boxes','delivery','arrival'];
 const quoteInputs = ['address','type','boxes','weight'];
 const quoteFields = ['provider','pickup','slot'];
+const quoteMessages = {loading:'正在查询…', empty:'当前条件下暂无可用服务商', error:'查询失败'};
 function element(tag, className, text) {
   const node=document.createElement(tag);
   if(className) node.className=className;
@@ -269,7 +273,7 @@ function newGroups(){
     return {
       idx,shop,members,mode:'platform',selected:false,address:addresses[idx%3],
       boxes:String(members.length),delivery:'',arrival:'',type:'',weight:'1.00',
-      offers:[],provider:'',pickup:'',slot:'',quoteKey:'',quoteNotice:'',lookup:0
+      offers:[],provider:'',pickup:'',slot:'',quoteKey:'',quoteStatus:'',lookup:0
     };
   }).filter(g=>g.members.length);
 }
@@ -286,7 +290,8 @@ function currentQuoteKey(g){
 }
 function demoOffers(g){
   const region=g.address.split(' · ')[0];
-  const days=arrivalDates(g.address).slice(0,2);
+  // 演示查询失败的地址在重试成功后提供两天揽收时段。
+  const days=arrivalDates(g.address===lookupErrorAddress ? addresses[0] : g.address).slice(0,2);
   if(!days.length)return [];
   return ['经济','优先'].map((service,index)=>({
     name:region+'演示物流 · '+service,
@@ -313,7 +318,7 @@ function updateQuoteControls(g){
     if(input)input.parentElement.replaceWith(field(key,g[key],false,g));
   }
 }
-function queryPlatform(g){
+function queryPlatform(g, retry=false){
   const key=currentQuoteKey(g);
   const lookup=++g.lookup;
   g.offers=[];
@@ -321,23 +326,28 @@ function queryPlatform(g){
   g.pickup='';
   g.slot='';
   g.quoteKey='';
-  g.quoteNotice=key?'正在查询…':'';
+  g.quoteStatus=key?'loading':'';
   updateQuoteControls(g);
   if(!key)return;
   // 仅模拟本组查询完成的时点。离开弹窗、切换方式或修改条件后丢弃旧结果。
   window.setTimeout(()=>{
     if(!shipping.open || !groups.includes(g) || g.mode!=='platform' || lookup!==g.lookup || key!==currentQuoteKey(g))return;
-    g.offers=demoOffers(g);
-    g.provider=providerOptions(g,'provider')[0] || '';
-    defaultWindow(g);
-    g.quoteKey=g.provider?key:'';
-    g.quoteNotice=g.provider?'':(g.address===lookupErrorAddress?'演示查询失败':'暂无可用服务商');
+    if(g.address===lookupErrorAddress && !retry){
+      g.quoteStatus='error';
+    }else{
+      g.offers=demoOffers(g);
+      g.provider=providerOptions(g,'provider')[0] || '';
+      defaultWindow(g);
+      g.quoteKey=g.provider?key:'';
+      g.quoteStatus=g.provider?'':'empty';
+    }
     updateQuoteControls(g);
   },200);
 }
 function field(key,value,bulk=false,group=null){
-  const wrap=element('label','field');
-  const caption=element('span',bulk?'':'needed',labels[key]);let input;
+  const isProvider=key==='provider';
+  const wrap=element(isProvider?'div':'label','field');
+  const caption=element(isProvider?'label':'span',bulk?'':'needed',labels[key]);let input;
   if(key==='address')input=select(addressChoices,value,bulk?'请选择发货地址':'');
   else if(key==='arrival'&&group){
     const dates=arrivalDates(group.address);
@@ -355,7 +365,7 @@ function field(key,value,bulk=false,group=null){
   }
   else if(quoteFields.includes(key)){
     const choices=providerOptions(group,key);
-    const hint=(key==='provider'&&group.quoteNotice) || '请选择'+labels[key];
+    const hint=isProvider && group.quoteStatus==='loading' ? quoteMessages.loading : '请选择'+labels[key];
     input=select(choices,value,hint);
     input.disabled=!choices.length;
   }
@@ -365,7 +375,27 @@ function field(key,value,bulk=false,group=null){
     if(key==='delivery')input.min=earliestDelivery();
     input.value=value;
   }
-  input.dataset.field=key;wrap.append(caption,input);return wrap;
+  input.dataset.field=key;wrap.append(caption,input);
+  if(isProvider){
+    input.id='provider-'+group.idx;
+    caption.htmlFor=input.id;
+    caption.classList.add('quote-caption');
+    const state=group.quoteStatus;
+    if(state==='empty' || state==='error'){
+      const feedback=element('small','quote-feedback',quoteMessages[state]);
+      feedback.id='quote-feedback-'+group.idx;
+      feedback.setAttribute('role','status');
+      input.setAttribute('aria-describedby',feedback.id);
+      if(state==='error'){
+        const retry=element('button','','重试');
+        retry.type='button';
+        retry.onclick=()=>{notify('');queryPlatform(group,true)};
+        feedback.append('，',retry);
+      }
+      wrap.append(feedback);
+    }
+  }
+  return wrap;
 }
 function groupCard(g){
   const card=element('section','group');card.dataset.group=g.idx;card.setAttribute('aria-label',g.shop+'订单信息');
@@ -405,8 +435,11 @@ function setMode(g,value){
   g.selected=false;
   if(value==='self'){
     g.lookup++;
-    g.quoteNotice='';
+    g.quoteStatus='';
     resetArrival(g);
+  }else if(!g.quoteKey || g.quoteKey!==currentQuoteKey(g) ||
+           !quoteFields.every(key=>providerOptions(g,key).includes(g[key]))){
+    queryPlatform(g);
   }
 }
 byId('groups').addEventListener('input',e=>{const key=e.target.dataset.field;if(key){const g=groups.find(g=>String(g.idx)===e.target.closest('section').dataset.group);g[key]=e.target.value;notify('')}});
@@ -475,10 +508,7 @@ modeMenu.onclick=event=>{
   showModeMenu(false);
   modeButton.focus();
   const targets=groups.filter(g=>g.mode!==mode);
-  targets.forEach(g=>{
-    setMode(g,mode);
-    if(mode==='platform' && (!g.quoteKey || g.quoteKey!==currentQuoteKey(g)))queryPlatform(g);
-  });
+  targets.forEach(g=>setMode(g,mode));
   renderGroups();
   const modeName = mode === 'self' ? '商家自配' : '平台物流';
   showSuccess('已将' + targets.length + '组切换为' + modeName);
@@ -518,7 +548,11 @@ byId('reserve').onclick=()=>{
     if(g.mode==='platform'){
       const missing=['type','provider','pickup','slot'].find(key=>!g[key]);
       if(missing){
-        notify(g.shop+'：请选择'+labels[missing]+'。整批尚未提交。',true);
+        let reason='请选择'+labels[missing];
+        if(missing==='provider' && g.quoteStatus){
+          reason=g.quoteStatus==='error' ? '物流服务商查询失败，请重试' : quoteMessages[g.quoteStatus];
+        }
+        notify(g.shop+'：'+reason+'。整批尚未提交。',true);
         card.scrollIntoView({block:'center'});
         const input=card.querySelector('[data-field="'+missing+'"]');
         if(!input.disabled)input.focus({preventScroll:true});
