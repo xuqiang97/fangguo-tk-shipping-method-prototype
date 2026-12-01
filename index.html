@@ -540,7 +540,7 @@ byId('batchForm').onsubmit=e=>{
   selected.forEach(g=>Object.assign(g,values));
   batch.close();
   renderGroups();
-  showSuccess(selected.length + '条填充成功');
+  showSuccess(`已填写 ${selected.length} 个自配组的发货信息`);
 };
 byId('reserve').onclick=()=>{
   for(const card of byId('groups').children){
