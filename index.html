@@ -18,6 +18,7 @@ dialog{padding:0;color:var(--ink);background:#fff;border:1px solid #d9e2ec;borde
 .tabs [aria-selected="true"]{color:var(--primary);border-bottom-color:var(--brand);font-weight:600}
 .list-stage{color:var(--muted);font-size:13px}
 .fill-tools{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.fill-tools .check:has(input:disabled){color:#8693a3;cursor:default}
 .field .quote-feedback{grid-column:2;margin-top:-6px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .field .quote-caption{text-align:right;font-size:13px;color:#4e5e73}
 .quote-feedback button{min-height:24px;padding:0 2px;background:transparent;border:0;color:var(--primary);text-decoration:underline}
@@ -109,7 +110,7 @@ dialog{padding:0;color:var(--ink);background:#fff;border:1px solid #d9e2ec;borde
 <dialog id="shipping" aria-labelledby="shipTitle">
   <aside class="prototype-note" role="note">
     <strong>评审批注｜仅原型可见</strong>
-    <span>本期新增「批量设置发货方式」。请核对切换后各组的字段值、勾选状态和组数提示。订单为示例，表单布局以现网为准。</span>
+    <span>工厂端和商家端共用此弹窗。左侧设置整批发货方式。右侧始终显示，勾选自配组后即可批量填写。订单和表单布局为示例。</span>
   </aside>
   <header class="dialog-head">
     <h2 id="shipTitle">下物流单</h2>
@@ -123,22 +124,23 @@ dialog{padding:0;color:var(--ink);background:#fff;border:1px solid #d9e2ec;borde
         <button type="button" role="menuitem" tabindex="-1" data-mode="platform">全部切为平台物流</button>
       </div>
     </div>
-    <div class="fill-tools" id="fillTools" hidden>
-      <label class="check"><input type="checkbox" id="selectSelf">全选</label>
-      <button id="openBatch">批量填写发货信息</button>
+    <div class="fill-tools">
+      <label class="check"><input type="checkbox" id="selectSelf" disabled>全选自配组</label>
+      <button type="button" id="openBatch" disabled>批量填写发货信息</button>
     </div>
   </div>
   <div class="scroll" id="groupScroll"><p class="limit">因 TK 平台限制，单批次发货单最大允许 <b>50 单</b>预约发货</p><div id="groups"></div></div>
   <span class="sr" id="successAnnouncement" role="status"></span>
   <footer class="dialog-foot"><span id="status" class="notice" role="status"></span><button data-close="shipping">取消</button><button class="primary" id="reserve">预约发货</button></footer>
 </dialog>
-<dialog id="batch" class="mini" aria-labelledby="batchTitle">
+<dialog id="batch" class="mini" aria-labelledby="batchTitle" aria-describedby="batchHint">
   <aside class="prototype-note" role="note">
     <strong>评审批注｜仅原型可见</strong>
-    <span>这里演示已有的批量填写功能，表单字段和布局以现网为准。<span id="batchHint" class="batch-hint"></span></span>
+    <span>本期在发货地址上方增加填写范围提示。下方字段和布局以现网为准。</span>
   </aside>
   <form id="batchForm"><header class="dialog-head"><h2 id="batchTitle">批量填写</h2><button type="button" class="close" data-close="batch" aria-label="关闭批量填写">×</button></header>
   <div class="mini-body">
+    <p id="batchHint" class="batch-hint"></p>
     <div id="batchFields" class="fields"></div>
   </div>
   <footer class="dialog-foot"><span id="batchError" class="notice error" role="status"></span><button type="button" data-close="batch">取消</button><button class="primary" type="submit">确定批量填写</button></footer></form>
@@ -416,13 +418,16 @@ function groupCard(g){
   body.append(mode,fields);card.append(head,receiver,body);return card;
 }
 function refreshToolbar(){
-  const self=groups.filter(g=>g.mode==='self'), sel=self.filter(g=>g.selected).length;
+  const selfGroups = groups.filter(group => group.mode === 'self');
+  const selectedCount = selfGroups.filter(group => group.selected).length;
   for(const item of modeItems){
     item.disabled=groups.every(g=>g.mode===item.dataset.mode);
   }
-  byId('fillTools').hidden=!self.length;
-  const all=byId('selectSelf');all.checked=sel>0&&sel===self.length;all.indeterminate=sel>0&&sel<self.length;
-  byId('openBatch').disabled=!sel;
+  const selectSelf = byId('selectSelf');
+  selectSelf.disabled = selfGroups.length === 0;
+  selectSelf.checked = selectedCount > 0 && selectedCount === selfGroups.length;
+  selectSelf.indeterminate = selectedCount > 0 && selectedCount < selfGroups.length;
+  byId('openBatch').disabled = selectedCount === 0;
 }
 function renderGroups(){byId('groups').replaceChildren(...groups.map(groupCard));refreshToolbar()}
 function openShipping(){
@@ -520,7 +525,7 @@ byId('selectSelf').onchange=e=>{
 byId('openBatch').onclick=()=>{
   const selected=groups.filter(g=>g.selected&&g.mode==='self');if(!selected.length)return;
   byId('batchFields').replaceChildren(...batchKeys.map(key=>field(key,'',true)));
-  byId('batchHint').textContent='应用到已勾选的 '+selected.length+' 组，留空的项目保留各组原值。';
+  byId('batchHint').textContent = `将填写已勾选的 ${selected.length} 个自配组。留空的字段保留各组原值。`;
   byId('batchError').textContent='';batch.showModal();
 };
 byId('batchForm').onsubmit=e=>{
