@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TK全托发货台支持批量设置发货方式</title>
+<style>
+:root{color-scheme:light;--nav:#202e50;--brand:#247ee9;--primary:#1973d7;--ink:#253348;--muted:#63738a;--line:#d9e2ed;--band:#e4efff;--light:#f6f9fd;font:14px/1.5 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;background:#f1f4f8}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #86bafa;outline-offset:2px}
+button{background:white;color:var(--ink);border:1px solid #cbd7e4;border-radius:5px;min-height:34px;padding:5px 13px}button:not(:disabled):hover{border-color:var(--brand);color:var(--primary)}button.primary{background:var(--primary);border-color:var(--primary);color:#fff}button.primary:not(:disabled):hover{background:#1261bb;color:#fff}button:disabled{color:#8693a3;background:#f3f5f8;border-color:#dde3ec}button.accent{color:#1267c5;border-color:#94bcec;background:#f1f7ff;font-weight:600}button.accent:disabled{color:#66788c;border-color:#d7e0ea;background:#f4f7fa}
+input,select{min-width:0}input:not([type=radio]):not([type=checkbox]),select{width:100%;height:34px;border:1px solid #cbd7e4;border-radius:4px;padding:4px 8px;background:white;color:var(--ink)}input[type=checkbox],input[type=radio]{accent-color:var(--brand);width:15px;height:15px;margin:0}input::placeholder{color:#8694a6}input[disabled],select[disabled]{background:#f0f3f7!important;color:#7b8798!important}
+[hidden]{display:none!important}.shell{display:grid;height:100dvh;grid-template:54px minmax(0,1fr) / 168px minmax(0,1fr)}.top{grid-column:1/-1;display:flex;align-items:center;gap:28px;padding:0 24px;background:var(--nav);color:white}.mark{display:inline-flex;align-items:center;gap:9px;font-size:20px;font-weight:700}.mark i{height:23px;width:23px;border-radius:6px;background:white;display:grid;place-items:center;color:#e66072;font-style:normal;font-size:17px}.account{margin-left:auto;color:#d2def0;font-size:13px}.sidebar{background:var(--nav);color:#d9e4f3;padding:26px 12px}.side-title{font-size:12px;color:#a6b5ce;margin:0 10px 12px}.menu{padding:10px;border-radius:4px}.menu.active{background:#14213e;color:white;font-weight:600}.workspace{overflow:auto;padding:20px}.listbox{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px}.crumb{font-size:13px;color:var(--muted)}h1{font-size:22px;margin:5px 0 18px}.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);color:var(--muted)}.tab-on{color:var(--primary);border-bottom:2px solid var(--brand);font-weight:600}.tabs span{padding:6px 1px}.list-actions{display:flex;align-items:center;gap:16px;margin:15px 0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:9px 12px;border:1px solid var(--line);text-align:left}th{background:#eaf0fa;font-weight:600}.num{font-variant-numeric:tabular-nums}
+dialog{padding:0;color:var(--ink);background:#fff;border:1px solid #d9e2ec;border-radius:10px;box-shadow:0 20px 75px #15244040}dialog::backdrop{background:#121d32/45%;background:rgb(21 30 45 / 46%)}#shipping{width:min(1000px,calc(100vw - 40px));height:min(745px,calc(100dvh - 48px));max-height:none;max-width:none}#shipping[open]{display:flex;flex-direction:column}.dialog-head,.dialog-foot{display:flex;align-items:center;gap:10px;padding:14px 22px}.dialog-head{border-bottom:1px solid var(--line)}.dialog-head h2{font-size:18px;margin:0}.sample{font-size:12px;color:var(--muted)}.close{margin-left:auto;line-height:1;font-size:23px;color:#798898;border:0;padding:2px 7px;min-height:30px}.check,.radio{display:inline-flex;align-items:center;gap:7px;cursor:pointer}.scroll{flex:1;min-height:0;overflow:auto;padding:13px 22px 20px;scrollbar-gutter:stable}.limit{text-align:center;color:var(--muted);font-size:13px;margin:0 0 12px}.limit b{color:#b95b28}.group{border:1px solid #cfddee;border-radius:5px;overflow:hidden;margin-bottom:13px}.group-head{min-height:38px;background:var(--band);display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;padding:8px 13px}.group-head strong{color:#143c71}.group-head span{font-size:13px}.group-head b{font-weight:600;color:#1b568f}.receiver{background:#f4f8fe;border-bottom:1px solid #e1eaf6;padding:7px 13px;font-size:13px;color:#52657c;display:flex;gap:12px;flex-wrap:wrap}.group-body{padding:13px 16px 16px}.mode{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.label-title{font-weight:600}.radio:has(input:checked){color:var(--primary)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px 28px}.field{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:10px}.field>span{text-align:right;color:#4e5e73;font-size:13px}.needed:before{content:"*";color:#d2594d;margin-right:3px}.dialog-foot{justify-content:flex-end;border-top:1px solid var(--line);min-height:62px}.notice{flex:1;font-size:13px;color:#216f55}.notice.error{color:#a73827}.mini{width:min(490px,calc(100vw - 30px));max-height:90dvh}.mini::backdrop{background:rgb(18 30 49 / 28%)}.mini-body{padding:20px 22px}.mini-body .fields{grid-template-columns:1fr;gap:13px}.mini-body p{margin:0 0 15px;color:var(--muted)}.mini .field{grid-template-columns:94px minmax(0,1fr)}.batch-hint{font-size:13px}.list-notice{color:#206c51}.mode small{font-size:13px;color:#47607f}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{display:none}.workspace{padding:10px}.fields{grid-template-columns:1fr}.dialog-head,.dialog-foot{padding:10px 14px}.scroll{padding:10px}.group-head{gap:4px 12px}.receiver{gap:4px 9px}.mode{gap:10px}.sample{font-size:11px}.field{grid-template-columns:90px minmax(0,1fr)}}
+@media(max-width:480px){#shipping{width:calc(100vw - 12px);height:calc(100dvh - 16px)}.group-body{padding:10px}.group-head{padding:7px}.dialog-foot{flex-wrap:wrap}.notice:not(:empty){flex-basis:100%}.field>span{font-size:12px}}
+.shipping-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 22px;border-bottom:1px solid var(--line)}
+.tabs [role="tab"]{min-width:56px;padding:6px 12px;color:var(--muted);border:0;border-bottom:2px solid transparent;border-radius:0}
+.tabs [aria-selected="true"]{color:var(--primary);border-bottom-color:var(--brand);font-weight:600}
+#jitStage{color:var(--muted);font-size:13px}
+.fill-tools{display:flex;align-items:center;gap:12px;white-space:nowrap}
+@media(max-width:480px){.shipping-actions{gap:6px;padding:8px 10px}.fill-tools{gap:6px;font-size:12px}.fill-tools button{font-size:12px;padding:3px 6px}}
+#shipTitle{white-space:nowrap}
+.mode-actions{position:relative}
+#convert{display:inline-flex;align-items:center;gap:9px;min-height:30px;padding:4px 10px;font-size:13px;color:var(--primary);border-color:#a5c3e6;white-space:nowrap}
+#convert::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+#convert[aria-expanded="true"]{background:#f2f7ff;border-color:var(--brand)}
+#convert[aria-expanded="true"]::after{transform:translateY(2px) rotate(225deg)}
+.mode-menu{position:absolute;top:calc(100% + 5px);left:0;z-index:2;min-width:100%;width:max-content;padding:4px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 5px 16px #182e4d24}
+.mode-menu button{display:block;width:100%;min-height:34px;padding:6px 12px;border:0;border-radius:3px;text-align:left;white-space:nowrap}
+.mode-menu button:enabled:hover,.mode-menu button:focus-visible{color:var(--primary);background:#edf5ff}
+.mode-menu button:focus-visible{outline:2px solid #97bfec;outline-offset:-2px}
+.mode-menu button:disabled{color:#98a2b0;background:#fff}
+#shipping .sample{margin-left:auto}
+#shipping .dialog-head .close{margin-left:0}
+@media(max-width:480px){#shipping .sample{display:none}#shipping .dialog-head .close{margin-left:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top"><span class="mark"><i aria-hidden="true">方</i>方果</span><span>TK全托发货台</span><span class="account">演示工厂</span></header>
+  <aside class="sidebar"><p class="side-title">工厂端</p><div class="menu">生产管理</div><div class="menu">基础资料</div><div class="menu">跨境首公里</div><div class="menu active">TK全托发货台</div></aside>
+  <main class="workspace"><div class="listbox"><div class="crumb">跨境首公里 / TK全托发货台</div><h1>TK全托发货台</h1>
+  <div class="tabs" role="tablist" aria-label="发货类型">
+    <button type="button" id="jitTab" role="tab" aria-controls="orderList" aria-selected="true" data-list="jit">JIT</button>
+    <button type="button" id="stockTab" role="tab" aria-controls="orderList" aria-selected="false" data-list="stock" tabindex="-1">备货</button>
+  </div>
+  <div id="orderList" role="tabpanel" aria-labelledby="jitTab">
+  <div class="list-actions"><span id="jitStage">待发货</span><strong id="listCount"></strong><button type="button" class="primary" id="openShipping">下物流单</button><span id="listNotice" class="list-notice" role="status"></span></div>
+  <div class="table-wrap"><table><thead><tr><th><input type="checkbox" id="listAll" aria-label="全选列表送货单"></th><th>序号</th><th>送货单号</th><th>店铺名称</th><th>商品总数</th><th>收货仓库</th><th>生产状态</th></tr></thead><tbody id="listRows"></tbody></table></div>
+  </div></div></main>
+</div>
+
+<dialog id="shipping" aria-labelledby="shipTitle">
+  <header class="dialog-head">
+    <h2 id="shipTitle">下物流单</h2>
+    <span class="sample">交互原型 · 演示数据</span>
+    <button class="close" data-close="shipping" aria-label="关闭下物流单">×</button>
+  </header>
+  <div class="shipping-actions">
+    <div class="mode-actions" id="modeActions">
+      <button type="button" id="convert" aria-haspopup="menu" aria-expanded="false" aria-controls="modeMenu">批量设置发货方式</button>
+      <div class="mode-menu" id="modeMenu" role="menu" aria-labelledby="convert" hidden>
+        <button type="button" role="menuitem" tabindex="-1" data-mode="self">全部切为商家自配</button>
+        <button type="button" role="menuitem" tabindex="-1" data-mode="platform">全部切为平台物流</button>
+      </div>
+    </div>
+    <div class="fill-tools" id="fillTools" hidden>
+      <label class="check"><input type="checkbox" id="selectSelf">全选</label>
+      <button id="openBatch">批量填写发货信息</button>
+    </div>
+  </div>
+  <div class="scroll" id="groupScroll"><p class="limit">因 TK 平台限制，单批次发货单最大允许 <b>50 单</b>预约发货</p><div id="groups"></div></div>
+  <footer class="dialog-foot"><span id="status" class="notice" role="status"></span><button data-close="shipping">取消</button><button class="primary" id="reserve">预约发货</button></footer>
+</dialog>
+<dialog id="batch" class="mini" aria-labelledby="batchTitle">
+  <form id="batchForm"><header class="dialog-head"><h2 id="batchTitle">批量填写</h2><button type="button" class="close" data-close="batch" aria-label="关闭批量填写">×</button></header>
+  <div class="mini-body"><p id="batchHint" class="batch-hint"></p><div id="batchFields" class="fields"></div></div>
+  <footer class="dialog-foot"><span id="batchError" class="notice error" role="status"></span><button type="button" data-close="batch">取消</button><button class="primary" type="submit">确定批量填写</button></footer></form>
+</dialog>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const modeActions=byId('modeActions');
+const modeButton=byId('convert');
+const modeMenu=byId('modeMenu');
+const modeItems=Array.from(modeMenu.children);
+const shipping = byId('shipping'), batch = byId('batch');
+const shops = ['演示一店','演示二店','演示三店','演示四店','演示五店'];
+const addresses = ['东区 · 一号发货点','西区 · 二号发货点','北区 · 三号发货点'];
+const noSlotsAddress = '南区 · 演示无可用日期';
+const lookupErrorAddress = '南区 · 演示查询失败';
+const addressChoices = [...addresses, noSlotsAddress, lookupErrorAddress];
+const warehouses = ['示例收货仓 A','示例收货仓 B'];
+function demoOrders(prefix, counts) {
+  const rows = [];
+  counts.forEach((count, shop) => {
+    for (let i = 0; i < count; i++) {
+      const id = rows.length + 1;
+      rows.push({id,number:prefix+'-'+String(id).padStart(4,'0'),shop,items:1+(i+shop)%5,selected:true});
+    }
+  });
+  return rows;
+}
+const orderLists = {jit:demoOrders('DEMO',[1,3,12,16,18]), stock:demoOrders('STOCK',[3,2,1])};
+let orders = orderLists.jit;
+const listTabs = [byId('jitTab'),byId('stockTab')];
+let groups = [];
+const labels = {address:'发货地址',boxes:'发货箱数',delivery:'预约送货时间',arrival:'预约入仓日期',type:'物流类型',provider:'物流服务商',pickup:'预约揽收日期',slot:'预约送货时间',weight:'总重量(KG)'};
+const batchKeys = ['address','boxes','delivery','arrival'];
+const quoteInputs = ['address','type','boxes','weight'];
+const quoteFields = ['provider','pickup','slot'];
+function element(tag, className, text) {
+  const node=document.createElement(tag);
+  if(className) node.className=className;
+  if(text!==undefined) node.textContent=text;
+  return node;
+}
+function dateText(date){
+  const pad = n => String(n).padStart(2,'0');
+  return date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate());
+}
+function localDateTime(date){return dateText(date)+'T'+String(date.getHours()).padStart(2,'0')+':'+String(date.getMinutes()).padStart(2,'0')}
+function earliestDelivery(){const date=new Date(Date.now()+3600000);date.setSeconds(0,0);date.setMinutes(date.getMinutes()+1);return localDateTime(date)}
+function arrivalDates(address) {
+  const earliest = addresses.indexOf(address) + 1;
+  if (!earliest) return [];
+  return [earliest, 4, 5].map(offset => {
+    const date = new Date();
+    date.setDate(date.getDate() + offset);
+    return dateText(date);
+  });
+}
+function arrivalMessage(address) {
+  return address === lookupErrorAddress ? '查询失败，重试' : '暂无可预约入仓日期';
+}
+function resetArrival(group) {
+  group.arrival = arrivalDates(group.address)[0] || '';
+}
+function notify(text,error=false){const out=byId('status');out.textContent=text;out.classList.toggle('error',error)}
+function renderList(){
+  byId('listRows').replaceChildren();
+  orders.forEach(o=>{
+    const tr=element('tr'), cell=element('td'), cb=element('input');
+    cb.type='checkbox';cb.checked=o.selected;cb.dataset.order=o.id;cb.setAttribute('aria-label','选择送货单 '+o.id);
+    cell.append(cb);tr.append(cell);
+    [o.id,o.number,shops[o.shop],o.items,warehouses[o.shop%2],'生产中'].forEach(v=>tr.append(element('td','',v)));
+    byId('listRows').append(tr);
+  });syncList();
+}
+function syncList(){
+  const n=orders.filter(o=>o.selected).length;
+  byId('listCount').textContent='已选 '+n+' 单';byId('openShipping').disabled=!n;
+  byId('listAll').checked=n===orders.length;byId('listAll').indeterminate=n>0&&n<orders.length;
+}
+byId('listAll').onchange=e=>{orders.forEach(o=>o.selected=e.target.checked);renderList()};
+byId('listRows').onchange=e=>{const o=orders.find(o=>o.id===Number(e.target.dataset.order));if(o){o.selected=e.target.checked;syncList()}};
+function selectListTab(tab){
+  orders=orderLists[tab.dataset.list];
+  for(const item of listTabs){
+    item.setAttribute('aria-selected',String(item===tab));
+    item.tabIndex=item===tab?0:-1;
+  }
+  byId('orderList').setAttribute('aria-labelledby',tab.id);
+  byId('jitStage').hidden=tab!==byId('jitTab');
+  byId('listNotice').textContent='';
+  renderList();
+}
+for(const [i,tab] of listTabs.entries()){
+  tab.onclick=()=>selectListTab(tab);
+  tab.onkeydown=e=>{
+    if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
+    e.preventDefault();
+    const next=e.key==='Home'?listTabs[0]:e.key==='End'?listTabs[1]:listTabs[1-i];
+    next.focus();
+    selectListTab(next);
+  };
+}
+function newGroups(){
+  return shops.map((shop,idx)=>{
+    const members=orders.filter(o=>o.selected&&o.shop===idx);
+    return {
+      idx,shop,members,mode:'platform',selected:false,address:addresses[idx%3],
+      boxes:String(members.length),delivery:'',arrival:'',type:'',weight:'1.00',
+      offers:[],provider:'',pickup:'',slot:'',quoteKey:'',quoteNotice:'',lookup:0
+    };
+  }).filter(g=>g.members.length);
+}
+function select(options, value, placeholder){
+  const control=element('select');
+  if(placeholder) control.add(new Option(placeholder,''));
+  options.forEach(o=>control.add(new Option(o,o)));control.value=value;return control;
+}
+function currentQuoteKey(g){
+  if(!g.address || !g.type || !Number.isInteger(Number(g.boxes)) || Number(g.boxes)<1 || Number(g.weight)<=0)return '';
+  return JSON.stringify([g.address,g.type,Number(g.boxes),Number(g.weight)]);
+}
+function demoOffers(g){
+  const region=g.address.split(' · ')[0];
+  const days=arrivalDates(g.address).slice(0,2);
+  if(!days.length)return [];
+  return ['经济','优先'].map((service,index)=>({
+    name:region+'演示物流 · '+service,
+    days,
+    slots:index===0?['09:00–11:00','13:00–15:00']:['10:00–12:00','15:00–17:00']
+  }));
+}
+function providerOptions(g,key){
+  if(key==='provider')return g.offers.map(offer=>offer.name);
+  const offer=g.offers.find(item=>item.name===g.provider);
+  if(!offer)return [];
+  if(key==='pickup')return offer.days;
+  return offer.days.includes(g.pickup)?offer.slots:[];
+}
+function defaultWindow(g){
+  g.pickup=providerOptions(g,'pickup')[0] || '';
+  g.slot=providerOptions(g,'slot')[0] || '';
+}
+function updateQuoteControls(g){
+  const card=byId('groups').querySelector('[data-group="'+g.idx+'"]');
+  if(!card || g.mode!=='platform')return;
+  for(const key of quoteFields){
+    const input=card.querySelector('[data-field="'+key+'"]');
+    if(input)input.parentElement.replaceWith(field(key,g[key],false,g));
+  }
+}
+function queryPlatform(g){
+  const key=currentQuoteKey(g);
+  const lookup=++g.lookup;
+  g.offers=[];
+  g.provider='';
+  g.pickup='';
+  g.slot='';
+  g.quoteKey='';
+  g.quoteNotice=key?'正在查询…':'';
+  updateQuoteControls(g);
+  if(!key)return;
+  // 仅模拟本组查询完成的时点。离开弹窗、切换方式或修改条件后丢弃旧结果。
+  window.setTimeout(()=>{
+    if(!shipping.open || !groups.includes(g) || g.mode!=='platform' || lookup!==g.lookup || key!==currentQuoteKey(g))return;
+    g.offers=demoOffers(g);
+    g.provider=providerOptions(g,'provider')[0] || '';
+    defaultWindow(g);
+    g.quoteKey=g.provider?key:'';
+    g.quoteNotice=g.provider?'':(g.address===lookupErrorAddress?'演示查询失败':'暂无可用服务商');
+    updateQuoteControls(g);
+  },200);
+}
+function field(key,value,bulk=false,group=null){
+  const wrap=element('label','field');
+  const caption=element('span',bulk?'':'needed',labels[key]);let input;
+  if(key==='address')input=select(addressChoices,value,bulk?'请选择发货地址':'');
+  else if(key==='arrival'&&group){
+    const dates=arrivalDates(group.address);
+    input=select(dates,value,dates.length?'请选择预约入仓日期':arrivalMessage(group.address));
+    if(dates.length&&value&&!dates.includes(value)){
+      const previous=new Option(value+'（原日期，需重选）',value,true,true);
+      previous.disabled=true;
+      input.add(previous);
+    }
+    input.disabled=!dates.length;
+  }
+  else if(key==='type')input=select(['标准揽收','加急揽收'],value,'请选择物流类型');
+  else if(quoteFields.includes(key)){
+    const choices=providerOptions(group,key);
+    const hint=(key==='provider'&&group.quoteNotice) || '请选择'+labels[key];
+    input=select(choices,value,hint);
+    input.disabled=!choices.length;
+  }
+  else{
+    input=element('input');input.type=({boxes:'number',delivery:'datetime-local',arrival:'date',pickup:'date',weight:'number'})[key];
+    if(key==='boxes'||key==='weight'){input.min=key==='boxes'?'1':'0.01';input.step=key==='boxes'?'1':'0.01';}
+    if(key==='delivery')input.min=earliestDelivery();
+    input.value=value;
+  }
+  input.dataset.field=key;wrap.append(caption,input);return wrap;
+}
+function groupCard(g){
+  const card=element('section','group');card.dataset.group=g.idx;card.setAttribute('aria-label',g.shop+'订单信息');
+  const head=element('div','group-head');const groupTitle=element('label','check');
+  if(g.mode==='self'){const cb=element('input');cb.type='checkbox';cb.checked=g.selected;cb.dataset.pick='';cb.setAttribute('aria-label','勾选'+g.shop+'批量填写');groupTitle.append(cb)}
+  groupTitle.append(element('strong','','订单信息'));head.append(groupTitle,element('span','','订单总数 '+g.members.length+' 单'),element('span','','店铺名称 '+g.shop),element('span','','商品总数 '+g.members.reduce((n,o)=>n+o.items,0)));
+  const receiver=element('div','receiver');receiver.append(element('strong','','收货信息'),element('span','',warehouses[g.idx%2]+' · 演示收货区'));
+  const body=element('div','group-body'),mode=element('div','mode');mode.append(element('span','label-title','发货方式'));
+  [['platform','平台物流'],['self','商家自配']].forEach(([value,text])=>{
+    const label=element('label','radio');const radio=element('input');radio.type='radio';radio.name='mode-'+g.idx;radio.value=value;radio.checked=g.mode===value;
+    label.append(radio,document.createTextNode(text));mode.append(label);
+  });
+  const fields=element('div','fields');
+  const keys=g.mode==='self'?batchKeys:['address','provider','type','pickup','boxes','slot','weight'];
+  keys.forEach(key=>{
+    fields.append(field(key,g[key],false,g));
+  });
+  body.append(mode,fields);card.append(head,receiver,body);return card;
+}
+function refreshToolbar(){
+  const self=groups.filter(g=>g.mode==='self'), sel=self.filter(g=>g.selected).length;
+  for(const item of modeItems){
+    item.disabled=groups.every(g=>g.mode===item.dataset.mode);
+  }
+  byId('fillTools').hidden=!self.length;
+  const all=byId('selectSelf');all.checked=sel>0&&sel===self.length;all.indeterminate=sel>0&&sel<self.length;
+  byId('openBatch').disabled=!sel;
+}
+function renderGroups(){byId('groups').replaceChildren(...groups.map(groupCard));refreshToolbar()}
+function openShipping(){
+  groups=newGroups();if(!groups.length)return;
+  renderGroups();notify('');byId('listNotice').textContent='';shipping.showModal();byId('groupScroll').scrollTop=0;
+}
+function setMode(g,value){
+  if(g.mode===value)return;
+  g.mode=value;
+  g.selected=false;
+  if(value==='self'){
+    g.lookup++;
+    g.quoteNotice='';
+    resetArrival(g);
+  }
+}
+byId('groups').addEventListener('input',e=>{const key=e.target.dataset.field;if(key){const g=groups.find(g=>String(g.idx)===e.target.closest('section').dataset.group);g[key]=e.target.value;notify('')}});
+byId('groups').addEventListener('change',e=>{
+  const card=e.target.closest('section');if(!card)return;const g=groups.find(g=>String(g.idx)===card.dataset.group);
+  if(e.target.type==='radio'){
+    setMode(g,e.target.value);const fresh=groupCard(g);card.replaceWith(fresh);fresh.querySelector('input[type=radio]:checked').focus({preventScroll:true});notify('');refreshToolbar();
+  } else if(g.mode==='platform' && e.target.dataset.field){
+    const key=e.target.dataset.field;
+    g[key]=e.target.value;
+    if(quoteInputs.includes(key))queryPlatform(g);
+    if(key==='provider'){
+      defaultWindow(g);
+      updateQuoteControls(g);
+    }
+    if(key==='pickup'){
+      g.slot=providerOptions(g,'slot')[0] || '';
+      updateQuoteControls(g);
+    }
+  } else if(e.target.dataset.field==='address'&&g.mode==='self'){
+    g.address=e.target.value;
+    resetArrival(g);
+    const fresh=groupCard(g);
+    card.replaceWith(fresh);
+    fresh.querySelector('[data-field="address"]').focus({preventScroll:true});
+  } else if(e.target.hasAttribute('data-pick')){g.selected=e.target.checked;notify('');refreshToolbar()}
+});
+function showModeMenu(open){
+  modeMenu.hidden=!open;
+  modeButton.setAttribute('aria-expanded',String(open));
+}
+modeButton.onclick=event=>{
+  const open=modeMenu.hidden;
+  showModeMenu(open);
+  if(open && event.detail===0)modeMenu.querySelector('button:enabled')?.focus();
+};
+modeActions.addEventListener('keydown',event=>{
+  if(event.key==='ArrowDown' || event.key==='ArrowUp'){
+    event.preventDefault();
+    showModeMenu(true);
+    const enabled=modeItems.filter(item=>!item.disabled);
+    const index=enabled.indexOf(document.activeElement);
+    const start=event.key==='ArrowDown'?0:enabled.length-1;
+    const step=event.key==='ArrowDown'?1:-1;
+    const next=index===-1?start:(index+step+enabled.length)%enabled.length;
+    enabled[next]?.focus();
+  } else if(!modeMenu.hidden && (event.key==='Escape' || event.key==='Tab')){
+    if(event.key==='Escape'){
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    showModeMenu(false);
+    modeButton.focus();
+  }
+});
+document.addEventListener('pointerdown',event=>{
+  if(!modeMenu.hidden && !modeActions.contains(event.target))showModeMenu(false);
+});
+modeActions.addEventListener('focusout',event=>{
+  if(!modeMenu.hidden && event.relatedTarget && !modeActions.contains(event.relatedTarget))showModeMenu(false);
+});
+modeMenu.onclick=event=>{
+  const item=event.target.closest('button[data-mode]');
+  if(!item || item.disabled)return;
+  const mode=item.dataset.mode;
+  showModeMenu(false);
+  modeButton.focus();
+  const targets=groups.filter(g=>g.mode!==mode);
+  targets.forEach(g=>{
+    setMode(g,mode);
+    if(mode==='platform' && (!g.quoteKey || g.quoteKey!==currentQuoteKey(g)))queryPlatform(g);
+  });
+  renderGroups();
+  notify('已将 '+targets.length+' 组切换为'+(mode==='self'?'商家自配':'平台物流')+'。');
+};
+byId('selectSelf').onchange=e=>{
+  const checked=e.target.checked;groups.filter(g=>g.mode==='self').forEach(g=>g.selected=checked);
+  byId('groups').querySelectorAll('[data-pick]').forEach(c=>c.checked=checked);notify('');refreshToolbar();
+};
+byId('openBatch').onclick=()=>{
+  const selected=groups.filter(g=>g.selected&&g.mode==='self');if(!selected.length)return;
+  byId('batchFields').replaceChildren(...batchKeys.map(key=>field(key,'',true)));
+  byId('batchHint').textContent='应用到已勾选的 '+selected.length+' 组，留空的项目保留各组原值。';
+  byId('batchError').textContent='';batch.showModal();
+};
+byId('batchForm').onsubmit=e=>{
+  e.preventDefault();const values={};
+  byId('batchFields').querySelectorAll('[data-field]').forEach(input=>{if(input.value)values[input.dataset.field]=input.value});
+  if(!Object.keys(values).length){byId('batchError').textContent='请至少填写一项。';return}
+  const selected=groups.filter(g=>g.mode==='self'&&g.selected);
+  if(values.arrival&&selected.some(g=>!arrivalDates(values.address||g.address).includes(values.arrival))){
+    byId('batchError').textContent='请选择各勾选组发货地址均可预约的演示日期。';
+    return;
+  }
+  selected.forEach(g=>Object.assign(g,values));
+  batch.close();renderGroups();notify('已更新 '+selected.length+' 组的发货信息。');
+};
+byId('reserve').onclick=()=>{
+  for(const card of byId('groups').children){
+    const g=groups.find(item=>String(item.idx)===card.dataset.group);
+    if(g.mode==='self'&&!arrivalDates(g.address).includes(g.arrival)){
+      const message=arrivalDates(g.address).length?'请选择当前发货地址的可预约入仓日期。':arrivalMessage(g.address);
+      notify(g.shop+'：'+message,true);
+      card.scrollIntoView({block:'center'});return;
+    }
+    if(g.mode==='platform'){
+      const missing=['type','provider','pickup','slot'].find(key=>!g[key]);
+      if(missing){
+        notify(g.shop+'：请选择'+labels[missing]+'。整批尚未提交。',true);
+        card.scrollIntoView({block:'center'});
+        const input=card.querySelector('[data-field="'+missing+'"]');
+        if(!input.disabled)input.focus({preventScroll:true});
+        return;
+      }
+    }
+    for(const input of card.querySelectorAll('[data-field]:not(:disabled)')){
+      if(!input.value||!input.validity.valid){
+        notify(g.shop+'的'+labels[input.dataset.field]+'需要填写有效值。',true);input.focus();input.reportValidity();return;
+      }
+    }
+  }
+  const count=groups.reduce((sum,g)=>sum+g.members.length,0);
+  shipping.close();byId('listNotice').textContent='模拟预约完成，共 '+count+' 单。';
+};
+document.querySelectorAll('[data-close]').forEach(btn=>btn.onclick=()=>byId(btn.dataset.close).close());
+shipping.addEventListener('close',()=>{
+  showModeMenu(false);
+  byId('openShipping').focus();
+});
+byId('openShipping').onclick=openShipping;
+renderList();openShipping();
+</script>
+</body>
+</html>
