@@ -13,27 +13,21 @@ input,select{min-width:0}input:not([type=radio]):not([type=checkbox]),select{wid
 dialog{padding:0;color:var(--ink);background:#fff;border:1px solid #d9e2ec;border-radius:10px;box-shadow:0 20px 75px #15244040}dialog::backdrop{background:#121d32/45%;background:rgb(21 30 45 / 46%)}#shipping{width:min(1000px,calc(100vw - 40px));height:min(745px,calc(100dvh - 48px));max-height:none;max-width:none}#shipping[open]{display:flex;flex-direction:column}.dialog-head,.dialog-foot{display:flex;align-items:center;gap:10px;padding:14px 22px}.dialog-head{border-bottom:1px solid var(--line)}.dialog-head h2{font-size:18px;margin:0}.close{margin-left:auto;line-height:1;font-size:23px;color:#798898;border:0;padding:2px 7px;min-height:30px}.check,.radio{display:inline-flex;align-items:center;gap:7px;cursor:pointer}.scroll{flex:1;min-height:0;overflow:auto;padding:13px 22px 20px;scrollbar-gutter:stable}.limit{text-align:center;color:var(--muted);font-size:13px;margin:0 0 12px}.limit b{color:#b95b28}.group{border:1px solid #cfddee;border-radius:5px;overflow:hidden;margin-bottom:13px}.group-head{min-height:38px;background:var(--band);display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;padding:8px 13px}.group-head strong{color:#143c71}.group-head span{font-size:13px}.group-head b{font-weight:600;color:#1b568f}.receiver{background:#f4f8fe;border-bottom:1px solid #e1eaf6;padding:7px 13px;font-size:13px;color:#52657c;display:flex;gap:12px;flex-wrap:wrap}.group-body{padding:13px 16px 16px}.mode{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.label-title{font-weight:600}.radio:has(input:checked){color:var(--primary)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px 28px}.field{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:10px}.field>span{text-align:right;color:#4e5e73;font-size:13px}.needed:before{content:"*";color:#d2594d;margin-right:3px}.dialog-foot{justify-content:flex-end;border-top:1px solid var(--line);min-height:62px}.notice{flex:1;font-size:13px;color:#216f55}.notice.error{color:#a73827}.mini{width:min(490px,calc(100vw - 30px));max-height:90dvh}.mini::backdrop{background:rgb(18 30 49 / 28%)}.mini-body{padding:20px 22px}.mini-body .fields{grid-template-columns:1fr;gap:13px}.mini-body p{margin:0 0 15px;color:var(--muted)}.mini .field{grid-template-columns:94px minmax(0,1fr)}.batch-hint{font-size:13px}.list-notice{color:#206c51}.mode small{font-size:13px;color:#47607f}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{display:none}.workspace{padding:10px}.fields{grid-template-columns:1fr}.dialog-head,.dialog-foot{padding:10px 14px}.scroll{padding:10px}.group-head{gap:4px 12px}.receiver{gap:4px 9px}.mode{gap:10px}.field{grid-template-columns:90px minmax(0,1fr)}}
 @media(max-width:480px){#shipping{width:calc(100vw - 12px);height:calc(100dvh - 16px)}.group-body{padding:10px}.group-head{padding:7px}.dialog-foot{flex-wrap:wrap}.notice:not(:empty){flex-basis:100%}.field>span{font-size:12px}}
-.shipping-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 22px;border-bottom:1px solid var(--line)}
+.shipping-actions{display:flex;align-items:center;gap:14px;padding:10px 22px;border-bottom:1px solid var(--line)}
 .tabs [role="tab"]{min-width:56px;padding:6px 12px;color:var(--muted);border:0;border-bottom:2px solid transparent;border-radius:0}
 .tabs [aria-selected="true"]{color:var(--primary);border-bottom-color:var(--brand);font-weight:600}
 .list-stage{color:var(--muted);font-size:13px}
-.fill-tools{display:flex;align-items:center;gap:12px;white-space:nowrap}
-.fill-tools .check:has(input:disabled){color:#8693a3;cursor:default}
+.batch-mode{border:0;padding:0;margin:0;min-width:0}
+.batch-mode legend{padding:0;margin:0 0 8px;font-weight:600}
+.batch-mode .radio + .radio{margin-left:20px}
+.batch-details{border:0;min-width:0;margin:16px 0 0;padding:0}
+.batch-help{font-size:13px}
+#mixedHint{margin:8px 0 0}
 .field .quote-feedback{grid-column:2;margin-top:-6px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .field .quote-caption{text-align:right;font-size:13px;color:#4e5e73}
 .quote-feedback button{min-height:24px;padding:0 2px;background:transparent;border:0;color:var(--primary);text-decoration:underline}
-@media(max-width:480px){.shipping-actions{gap:6px;padding:8px 10px}.fill-tools{gap:6px;font-size:12px}.fill-tools button{font-size:12px;padding:3px 6px}}
+@media(max-width:480px){.shipping-actions{padding:8px 14px}}
 #shipTitle{white-space:nowrap}
-.mode-actions{position:relative}
-#convert{display:inline-flex;align-items:center;gap:9px;min-height:30px;padding:4px 10px;font-size:13px;color:var(--primary);border-color:#a5c3e6;white-space:nowrap}
-#convert::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
-#convert[aria-expanded="true"]{background:#f2f7ff;border-color:var(--brand)}
-#convert[aria-expanded="true"]::after{transform:translateY(2px) rotate(225deg)}
-.mode-menu{position:absolute;top:calc(100% + 5px);left:0;z-index:2;min-width:100%;width:max-content;padding:4px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 5px 16px #182e4d24}
-.mode-menu button{display:block;width:100%;min-height:34px;padding:6px 12px;border:0;border-radius:3px;text-align:left;white-space:nowrap}
-.mode-menu button:enabled:hover,.mode-menu button:focus-visible{color:var(--primary);background:#edf5ff}
-.mode-menu button:focus-visible{outline:2px solid #97bfec;outline-offset:-2px}
-.mode-menu button:disabled{color:#98a2b0;background:#fff}
 .prototype-note {
   display: grid;
   gap: 3px;
@@ -80,10 +74,10 @@ dialog{padding:0;color:var(--ink);background:#fff;border:1px solid #d9e2ec;borde
   color: white;
   font: bold 12px/1 system-ui, sans-serif;
 }
+.success-message.warning{background:#fff8e8;border-color:#f0dab6;color:#795419}
+.success-message.warning::before{content:"!";background:#a36b12}
 @media (max-width: 640px) {
   .prototype-note { padding: 8px 14px; }
-  .shipping-actions { flex-wrap: wrap; }
-  .fill-tools { margin-left: auto; }
 }
 </style>
 </head>
@@ -110,49 +104,49 @@ dialog{padding:0;color:var(--ink);background:#fff;border:1px solid #d9e2ec;borde
 <dialog id="shipping" aria-labelledby="shipTitle">
   <aside class="prototype-note" role="note">
     <strong>评审批注｜仅原型可见</strong>
-    <span>工厂端和商家端共用此弹窗。左侧设置整批发货方式。右侧始终显示，勾选自配组后即可批量填写。订单和表单布局为示例。</span>
+    <span>工厂端和商家端共用此弹窗。本期通过勾选分组进行批量编辑，订单和表单布局为示例。</span>
   </aside>
   <header class="dialog-head">
     <h2 id="shipTitle">下物流单</h2>
     <button class="close" data-close="shipping" aria-label="关闭下物流单">×</button>
   </header>
   <div class="shipping-actions">
-    <div class="mode-actions" id="modeActions">
-      <button type="button" id="convert" aria-haspopup="menu" aria-expanded="false" aria-controls="modeMenu">批量设置发货方式</button>
-      <div class="mode-menu" id="modeMenu" role="menu" aria-labelledby="convert" hidden>
-        <button type="button" role="menuitem" tabindex="-1" data-mode="self">全部切为商家自配</button>
-        <button type="button" role="menuitem" tabindex="-1" data-mode="platform">全部切为平台物流</button>
-      </div>
-    </div>
-    <div class="fill-tools">
-      <label class="check"><input type="checkbox" id="selectSelf" disabled>全选自配组</label>
-      <button type="button" id="openBatch" disabled>批量填写发货信息</button>
-    </div>
+    <label class="check"><input type="checkbox" id="selectGroups">全选</label>
+    <button type="button" id="openBatch" disabled>编辑所选</button>
   </div>
   <div class="scroll" id="groupScroll"><p class="limit">因 TK 平台限制，单批次发货单最大允许 <b>50 单</b>预约发货</p><div id="groups"></div></div>
   <span class="sr" id="successAnnouncement" role="status"></span>
-  <footer class="dialog-foot"><span id="status" class="notice" role="status"></span><button data-close="shipping">取消</button><button class="primary" id="reserve">预约发货</button></footer>
+  <footer class="dialog-foot"><span id="status" class="notice" role="status"></span><button data-close="shipping">取消</button><button class="primary" id="reserve">全部预约发货</button></footer>
 </dialog>
 <dialog id="batch" class="mini" aria-labelledby="batchTitle" aria-describedby="batchHint">
   <aside class="prototype-note" role="note">
     <strong>评审批注｜仅原型可见</strong>
-    <span>本期在发货地址上方增加填写范围提示。下方字段和布局以现网为准。</span>
+    <span>本期在同一弹窗设置所选分组的发货方式，并按需填写自配信息。下方字段使用演示数据。</span>
   </aside>
-  <form id="batchForm"><header class="dialog-head"><h2 id="batchTitle">批量填写</h2><button type="button" class="close" data-close="batch" aria-label="关闭批量填写">×</button></header>
-  <div class="mini-body">
-    <p id="batchHint" class="batch-hint"></p>
-    <div id="batchFields" class="fields"></div>
-  </div>
-  <footer class="dialog-foot"><span id="batchError" class="notice error" role="status"></span><button type="button" data-close="batch">取消</button><button class="primary" type="submit">确定批量填写</button></footer></form>
+  <form id="batchForm">
+    <header class="dialog-head"><h2 id="batchTitle">批量编辑</h2><button type="button" class="close" data-close="batch" aria-label="关闭批量编辑">×</button></header>
+    <div class="mini-body">
+      <p id="batchHint" class="batch-hint"></p>
+      <fieldset class="batch-mode">
+        <legend>发货方式</legend>
+        <label class="radio"><input type="radio" name="targetMode" value="platform">平台物流</label>
+        <label class="radio"><input type="radio" name="targetMode" value="self">商家自配</label>
+        <p id="mixedHint" class="batch-help" hidden>所选分组的发货方式不同，请选择本次要设置的方式。</p>
+      </fieldset>
+      <fieldset class="batch-details" id="batchDetails" aria-label="商家自配发货信息" disabled hidden>
+        <p class="batch-help">可只切换发货方式。留空的字段保留各组原值。</p>
+        <div id="batchFields" class="fields"></div>
+      </fieldset>
+    </div>
+    <footer class="dialog-foot"><button type="button" data-close="batch">取消</button><button class="primary" type="submit" id="confirmBatch" disabled>确定</button></footer>
+  </form>
 </dialog>
 <div id="successMessages" popover="manual" aria-hidden="true"></div>
 <script>
 'use strict';
 const byId = id => document.getElementById(id);
-const modeActions=byId('modeActions');
-const modeButton=byId('convert');
-const modeMenu=byId('modeMenu');
-const modeItems=Array.from(modeMenu.children);
+const batchForm = byId('batchForm');
+const batchDetails = byId('batchDetails');
 const shipping = byId('shipping'), batch = byId('batch');
 const shops = ['演示一店','演示二店','演示三店','演示四店','演示五店'];
 const addresses = ['东区 · 一号发货点','西区 · 二号发货点','北区 · 三号发货点'];
@@ -216,11 +210,12 @@ function resetArrival(group) {
   group.arrival = arrivalDates(group.address)[0] || '';
 }
 function notify(text,error=false){const out=byId('status');out.textContent=text;out.classList.toggle('error',error)}
-function showSuccess(text) {
+function showMessage(text, warning = false) {
   notify('');
   byId('successAnnouncement').textContent = text;
   const messages = byId('successMessages');
   const message = element('div', 'success-message', text);
+  message.classList.toggle('warning', warning);
   messages.append(message);
   messages.showPopover();
   window.setTimeout(() => {
@@ -402,7 +397,12 @@ function field(key,value,bulk=false,group=null){
 function groupCard(g){
   const card=element('section','group');card.dataset.group=g.idx;card.setAttribute('aria-label',g.shop+'订单信息');
   const head=element('div','group-head');const groupTitle=element('label','check');
-  if(g.mode==='self'){const cb=element('input');cb.type='checkbox';cb.checked=g.selected;cb.dataset.pick='';cb.setAttribute('aria-label','勾选'+g.shop+'批量填写');groupTitle.append(cb)}
+  const checkbox = element('input');
+  checkbox.type = 'checkbox';
+  checkbox.checked = g.selected;
+  checkbox.dataset.pick = '';
+  checkbox.setAttribute('aria-label', '勾选' + g.shop + '分组');
+  groupTitle.append(checkbox);
   groupTitle.append(element('strong','','订单信息'));head.append(groupTitle,element('span','','订单总数 '+g.members.length+' 单'),element('span','','店铺名称 '+g.shop),element('span','','商品总数 '+g.members.reduce((n,o)=>n+o.items,0)));
   const receiver=element('div','receiver');receiver.append(element('strong','','收货信息'),element('span','',warehouses[g.idx%2]+' · 演示收货区'));
   const body=element('div','group-body'),mode=element('div','mode');mode.append(element('span','label-title','发货方式'));
@@ -417,16 +417,11 @@ function groupCard(g){
   });
   body.append(mode,fields);card.append(head,receiver,body);return card;
 }
-function refreshToolbar(){
-  const selfGroups = groups.filter(group => group.mode === 'self');
-  const selectedCount = selfGroups.filter(group => group.selected).length;
-  for(const item of modeItems){
-    item.disabled=groups.every(g=>g.mode===item.dataset.mode);
-  }
-  const selectSelf = byId('selectSelf');
-  selectSelf.disabled = selfGroups.length === 0;
-  selectSelf.checked = selectedCount > 0 && selectedCount === selfGroups.length;
-  selectSelf.indeterminate = selectedCount > 0 && selectedCount < selfGroups.length;
+function refreshToolbar() {
+  const selectedCount = groups.filter(group => group.selected).length;
+  const selectAll = byId('selectGroups');
+  selectAll.checked = selectedCount > 0 && selectedCount === groups.length;
+  selectAll.indeterminate = selectedCount > 0 && selectedCount < groups.length;
   byId('openBatch').disabled = selectedCount === 0;
 }
 function renderGroups(){byId('groups').replaceChildren(...groups.map(groupCard));refreshToolbar()}
@@ -437,7 +432,6 @@ function openShipping(){
 function setMode(g,value){
   if(g.mode===value)return;
   g.mode=value;
-  g.selected=false;
   if(value==='self'){
     g.lookup++;
     g.quoteStatus='';
@@ -472,75 +466,81 @@ byId('groups').addEventListener('change',e=>{
     fresh.querySelector('[data-field="address"]').focus({preventScroll:true});
   } else if(e.target.hasAttribute('data-pick')){g.selected=e.target.checked;notify('');refreshToolbar()}
 });
-function showModeMenu(open){
-  modeMenu.hidden=!open;
-  modeButton.setAttribute('aria-expanded',String(open));
+byId('selectGroups').onchange = event => {
+  const checked = event.target.checked;
+  groups.forEach(group => { group.selected = checked; });
+  byId('groups').querySelectorAll('[data-pick]').forEach(box => { box.checked = checked; });
+  notify('');
+  refreshToolbar();
+};
+
+function batchValues() {
+  const values = {};
+  for (const input of batchDetails.querySelectorAll('[data-field]:enabled')) {
+    if (input.value !== '') values[input.dataset.field] = input.value;
+  }
+  return values;
 }
-modeButton.onclick=event=>{
-  const open=modeMenu.hidden;
-  showModeMenu(open);
-  if(open && event.detail===0)modeMenu.querySelector('button:enabled')?.focus();
+
+function refreshBatchForm() {
+  const mode = batchForm.elements.targetMode.value;
+  batchDetails.hidden = mode !== 'self';
+  batchDetails.disabled = batchDetails.hidden;
+  byId('mixedHint').hidden = Boolean(mode);
+  const switchesMode = groups.some(group => group.selected && group.mode !== mode);
+  const fillsFields = Object.keys(batchValues()).length > 0;
+  byId('confirmBatch').disabled = !mode || (!switchesMode && !fillsFields);
+}
+
+byId('openBatch').onclick = () => {
+  const selected = groups.filter(group => group.selected);
+  if (!selected.length) return;
+  batchForm.reset();
+  const firstMode = selected[0].mode;
+  if (selected.every(group => group.mode === firstMode)) {
+    batchForm.elements.targetMode.value = firstMode;
+  }
+  byId('batchFields').replaceChildren(...batchKeys.map(key => field(key, '', true)));
+  byId('batchHint').textContent = `本次编辑已勾选的 ${selected.length} 个分组。`;
+  refreshBatchForm();
+  batch.showModal();
+  (batchForm.querySelector('[name=targetMode]:checked') || batchForm.elements.targetMode[0]).focus();
 };
-modeActions.addEventListener('keydown',event=>{
-  if(event.key==='ArrowDown' || event.key==='ArrowUp'){
-    event.preventDefault();
-    showModeMenu(true);
-    const enabled=modeItems.filter(item=>!item.disabled);
-    const index=enabled.indexOf(document.activeElement);
-    const start=event.key==='ArrowDown'?0:enabled.length-1;
-    const step=event.key==='ArrowDown'?1:-1;
-    const next=index===-1?start:(index+step+enabled.length)%enabled.length;
-    enabled[next]?.focus();
-  } else if(!modeMenu.hidden && (event.key==='Escape' || event.key==='Tab')){
-    if(event.key==='Escape'){
-      event.preventDefault();
-      event.stopPropagation();
+batchForm.addEventListener('input', refreshBatchForm);
+batchForm.addEventListener('change', refreshBatchForm);
+batchForm.onsubmit = event => {
+  event.preventDefault();
+  if (byId('confirmBatch').disabled) return;
+  const selected = groups.filter(group => group.selected);
+  const mode = batchForm.elements.targetMode.value;
+  const values = batchValues();
+  const switchCount = selected.filter(group => group.mode !== mode).length;
+  let filledCount = 0;
+  let unavailableDates = 0;
+  for (const group of selected) {
+    // 新切到自配时，按本次最终地址取最早可约日，再应用明确填写的日期。
+    if (values.address) group.address = values.address;
+    setMode(group, mode);
+    const applicable = {...values};
+    if (values.arrival && !arrivalDates(group.address).includes(values.arrival)) {
+      delete applicable.arrival;
+      unavailableDates++;
     }
-    showModeMenu(false);
-    modeButton.focus();
+    if (Object.keys(applicable).length) {
+      Object.assign(group, applicable);
+      filledCount++;
+    }
   }
-});
-document.addEventListener('pointerdown',event=>{
-  if(!modeMenu.hidden && !modeActions.contains(event.target))showModeMenu(false);
-});
-modeActions.addEventListener('focusout',event=>{
-  if(!modeMenu.hidden && event.relatedTarget && !modeActions.contains(event.relatedTarget))showModeMenu(false);
-});
-modeMenu.onclick=event=>{
-  const item=event.target.closest('button[data-mode]');
-  if(!item || item.disabled)return;
-  const mode=item.dataset.mode;
-  showModeMenu(false);
-  modeButton.focus();
-  const targets=groups.filter(g=>g.mode!==mode);
-  targets.forEach(g=>setMode(g,mode));
-  renderGroups();
-  const modeName = mode === 'self' ? '商家自配' : '平台物流';
-  showSuccess('已将' + targets.length + '组切换为' + modeName);
-};
-byId('selectSelf').onchange=e=>{
-  const checked=e.target.checked;groups.filter(g=>g.mode==='self').forEach(g=>g.selected=checked);
-  byId('groups').querySelectorAll('[data-pick]').forEach(c=>c.checked=checked);notify('');refreshToolbar();
-};
-byId('openBatch').onclick=()=>{
-  const selected=groups.filter(g=>g.selected&&g.mode==='self');if(!selected.length)return;
-  byId('batchFields').replaceChildren(...batchKeys.map(key=>field(key,'',true)));
-  byId('batchHint').textContent = `将填写已勾选的 ${selected.length} 个自配组。留空的字段保留各组原值。`;
-  byId('batchError').textContent='';batch.showModal();
-};
-byId('batchForm').onsubmit=e=>{
-  e.preventDefault();const values={};
-  byId('batchFields').querySelectorAll('[data-field]').forEach(input=>{if(input.value)values[input.dataset.field]=input.value});
-  if(!Object.keys(values).length){byId('batchError').textContent='请至少填写一项。';return}
-  const selected=groups.filter(g=>g.mode==='self'&&g.selected);
-  if(values.arrival&&selected.some(g=>!arrivalDates(values.address||g.address).includes(values.arrival))){
-    byId('batchError').textContent='请选择各勾选组发货地址均可预约的演示日期。';
-    return;
-  }
-  selected.forEach(g=>Object.assign(g,values));
   batch.close();
   renderGroups();
-  showSuccess(`已填写 ${selected.length} 个自配组的发货信息`);
+  const results = [];
+  if (switchCount) {
+    const name = mode === 'self' ? '商家自配' : '平台物流';
+    results.push(`已将 ${switchCount} 组切换为${name}`);
+  }
+  if (filledCount) results.push(`已填写 ${filledCount} 个自配组的发货信息`);
+  if (unavailableDates) results.push(`${unavailableDates} 个组的预约入仓日期未更新`);
+  showMessage(results.join('，'), unavailableDates > 0);
 };
 byId('reserve').onclick=()=>{
   for(const card of byId('groups').children){
@@ -574,10 +574,7 @@ byId('reserve').onclick=()=>{
   shipping.close();byId('listNotice').textContent='模拟预约完成，共 '+count+' 单。';
 };
 document.querySelectorAll('[data-close]').forEach(btn=>btn.onclick=()=>byId(btn.dataset.close).close());
-shipping.addEventListener('close',()=>{
-  showModeMenu(false);
-  byId('openShipping').focus();
-});
+shipping.addEventListener('close', () => byId('openShipping').focus());
 byId('openShipping').onclick=openShipping;
 renderList();openShipping();
 </script>
